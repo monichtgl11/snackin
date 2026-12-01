@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Providers;
+
+use App\Models\{Conversation, Dispute, MarketplaceReview, Order, Product, Review, Store};
+use App\Policies\{ConversationPolicy, DisputePolicy, OrderPolicy, ProductPolicy, ReviewPolicy, StorePolicy};
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\ServiceProvider;
+
+class AppServiceProvider extends ServiceProvider
+{
+    /**
+     * Register any application services.
+     */
+    public function register(): void
+    {
+        //
+    }
+
+    /**
+     * Bootstrap any application services.
+     */
+    public function boot(): void
+    {
+        Gate::policy(Store::class, StorePolicy::class);
+        Gate::policy(Conversation::class, ConversationPolicy::class);
+        Gate::policy(Order::class, OrderPolicy::class);
+        Gate::policy(Dispute::class, DisputePolicy::class);
+        Gate::policy(Product::class, ProductPolicy::class);
+        Gate::policy(Review::class, ReviewPolicy::class);
+        Gate::policy(MarketplaceReview::class, ReviewPolicy::class);
+    }
+}
