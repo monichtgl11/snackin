@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\{Conversation, Dispute, MarketplaceReview, Order, Product, Review, Store};
 use App\Policies\{ConversationPolicy, DisputePolicy, OrderPolicy, ProductPolicy, ReviewPolicy, StorePolicy};
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -22,6 +23,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Memaksa penggunaan HTTPS pada production (Railway)
+        if (app()->environment('production')) {
+            URL::forceScheme('https');
+        }
+
         Gate::policy(Store::class, StorePolicy::class);
         Gate::policy(Conversation::class, ConversationPolicy::class);
         Gate::policy(Order::class, OrderPolicy::class);
