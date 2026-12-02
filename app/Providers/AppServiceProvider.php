@@ -5,8 +5,11 @@ namespace App\Providers;
 use App\Models\{Conversation, Dispute, MarketplaceReview, Order, Product, Review, Store};
 use App\Policies\{ConversationPolicy, DisputePolicy, OrderPolicy, ProductPolicy, ReviewPolicy, StorePolicy};
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
+use Symfony\Component\Mailer\Bridge\Brevo\Transport\BrevoTransportFactory;
+use Symfony\Component\Mailer\Transport\Dsn;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -27,6 +30,12 @@ class AppServiceProvider extends ServiceProvider
         if (app()->environment('production')) {
             URL::forceScheme('https');
         }
+
+        Mail::extend('brevo', function (array $config = []) {
+            return (new BrevoTransportFactory)->create(
+                new Dsn('brevo+api', 'default', $config['key'] ?? config('services.brevo.key'))
+            );
+        });
 
         Gate::policy(Store::class, StorePolicy::class);
         Gate::policy(Conversation::class, ConversationPolicy::class);

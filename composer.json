@@ -10,7 +10,8 @@
         "laravel/framework": "^12.0",
         "laravel/tinker": "^2.10.1",
         "midtrans/midtrans-php": "^2.6",
-        "resend/resend-laravel": "^1.7"
+        "resend/resend-laravel": "^1.7",
+        "symfony/brevo-mailer": "^7.4"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",

@@ -25,8 +25,12 @@ return [
     ],
 
     'resend' => [
-    'key' => env('RESEND_API_KEY'),
-        ],
+        'key' => env('RESEND_API_KEY'),
+    ],
+
+    'brevo' => [
+        'key' => env('BREVO_API_KEY'),
+    ],
 
     'slack' => [
         'notifications' => [
