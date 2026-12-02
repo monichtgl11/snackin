@@ -15,7 +15,7 @@
     <span class="grid place-items-center w-10 h-10 rounded-xl bg-white text-accent shadow-card shrink-0"><i data-lucide="mail" class="w-5 h-5"></i></span>
     <div class="min-w-0 text-[12px] leading-relaxed text-ink/60">
       <p class="font-extrabold text-navy">Link verifikasi berlaku 24 jam</p>
-      <p class="mt-1">Buka inbox atau folder spam Gmail. Klik tombol <b>Verifikasi email</b> di pesan dari Snackin.</p>
+      <p class="mt-1">Cek <b>Inbox</b>, folder <b>Spam</b>, dan tab <b>Promotions</b> di Gmail. Email dari Snackin bisa masuk ke sana karena berisi link.</p>
       @if($targetEmail)
         <p class="mt-2 text-[11px] text-ink/45">Email tujuan: <span class="font-bold text-navy">{{ $targetEmail }}</span></p>
       @endif
@@ -41,8 +41,8 @@
     <div class="flex items-start gap-2.5">
       <span class="grid place-items-center w-9 h-9 rounded-xl bg-white text-accent shadow-card shrink-0"><i data-lucide="link" class="w-4 h-4"></i></span>
       <div class="min-w-0 text-[11px] leading-relaxed text-ink/55">
-        <p class="font-extrabold text-navy">Mode lokal: email belum dikirim</p>
-        <p class="mt-1">Karena SMTP Gmail belum aktif, gunakan tombol di bawah untuk memverifikasi email sekarang. Link tetap berlaku 24 jam dan hanya tampil di lingkungan lokal.</p>
+        <p class="font-extrabold text-navy">Link verifikasi langsung (mode lokal)</p>
+        <p class="mt-1">Kalau email belum masuk, klik tombol di bawah untuk memverifikasi sekarang. Link tetap berlaku 24 jam dan hanya tampil saat aplikasi berjalan di lingkungan lokal.</p>
         <a href="{{ $devVerificationUrl }}" class="btn btn-primary w-full py-2.5 text-xs mt-3"><i data-lucide="mail-check" class="w-3.5 h-3.5"></i>Verifikasi email sekarang</a>
       </div>
     </div>

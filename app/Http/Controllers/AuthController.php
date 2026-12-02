@@ -25,9 +25,10 @@ class AuthController extends Controller
     {
         $email = $r->query('email', session('verification_email'));
 
-        // Fallback khusus mode lokal yang memang tidak mengirim email (MAIL_MAILER=log).
+        // Fallback mode lokal: tampilkan link verifikasi langsung di halaman ini.
+        // Berguna saat SMTP belum aktif, email masuk spam, atau untuk testing cepat.
         $devVerificationUrl = null;
-        if (app()->environment('local') && config('mail.default') === 'log' && $email) {
+        if (app()->environment('local') && $email) {
             $pending = User::where('email', $email)->whereNull('email_verified_at')->first();
             if ($pending) {
                 $devVerificationUrl = URL::temporarySignedRoute(
